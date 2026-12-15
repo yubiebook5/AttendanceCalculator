@@ -11,6 +11,6 @@ typedef struct {
 } AttendanceProjection;
 
 int calculate_subject_projection(const char *subject, AcademicDate as_of,
-                                 double current_percentage, int target_percentage,
-                                 AttendanceProjection *result);
+                                 int classes_attended, int classes_held,
+                                 int target_percentage, AttendanceProjection *result);
 #endif
