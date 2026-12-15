@@ -160,17 +160,17 @@ static void styles(void)
         ".section-title { color:#BCAEFF; font-size:12px; font-weight:800; letter-spacing:1.2px; }"
         ".muted { color:#AAB6CC; }"
         ".panel { background:linear-gradient(145deg,#17233C,#111A2D); border:1px solid #30415F; border-radius:18px; padding:18px; }"
-        ".subject-card { background:linear-gradient(145deg,#202F50,#17243D); border:1px solid #344968; border-radius:16px; padding:16px; }"
+        ".subject-card { background:linear-gradient(145deg,#202F50,#17243D); border:1px solid #344968; border-radius:16px; padding:19px; }"
         ".subject-card:hover { background:linear-gradient(145deg,#293B61,#1B2B49); border-color:#8978E8; }"
         ".subject-title { color:#E1D9FF; font-size:17px; font-weight:800; }"
         ".field-label { color:#AAB8D1; font-size:11px; font-weight:700; }"
         "spinbutton, entry, dropdown { background:#101A2E; color:#F7F5FF; border:1px solid #465A7B; border-radius:9px; padding:8px; }"
-        "spinbutton:focus, entry:focus, dropdown:focus { border-color:#B09FFF; box-shadow:0 0 0 3px alpha(#927CFF,0.24); }"
+        "spinbutton:focus, entry:focus, dropdown:focus { border-color:#B09FFF; box-shadow:0 0 0 3px alpha(#927CFF,0.24); }"\n        "entry selection { background-color:#927CFF; color:#FFFFFF; }"
         "button { background:linear-gradient(135deg,#A18DFF,#745DE0); color:#FFFFFF; border:1px solid #B9ABFF; border-radius:11px; padding:10px 17px; font-weight:800; }"
         "button:hover { background:linear-gradient(135deg,#B7A8FF,#8B77F2); }"
         "button:active { background:#6855D0; }"
         "button.secondary, button.subject-calculate { background:#2A3C5D; color:#EAE5FF; border:1px solid #52678D; }"
-        "button.secondary:hover, button.subject-calculate:hover { background:#3B5077; border-color:#9A8BEE; }"
+        "button.secondary:hover, button.subject-calculate:hover { background:#3B5077; border-color:#9A8BEE; }"\n        "button.subject-calculate { min-height:38px; padding:8px 10px; margin:5px 2px 2px 2px; }"
         "progressbar { min-height:11px; }"
         "progressbar trough { background:#0D1729; border:1px solid #354663; border-radius:99px; min-height:11px; }"
         "progressbar progress { background:linear-gradient(90deg,#6D5BE0,#B69BFF); border-radius:99px; min-height:11px; }"
@@ -219,6 +219,9 @@ static GtkWidget *make_subject_card(int index, gboolean output)
                          G_CALLBACK(attendance_value_changed), GINT_TO_POINTER(index));
         GtkWidget *single_calc = gtk_button_new_with_label("Calculate this subject  →");
         gtk_widget_add_css_class(single_calc, "subject-calculate");
+        gtk_widget_set_hexpand(single_calc, TRUE);
+        gtk_widget_set_halign(single_calc, GTK_ALIGN_FILL);
+        gtk_widget_set_margin_top(single_calc, 3);
         g_signal_connect(single_calc, "clicked", G_CALLBACK(calculate_one), GINT_TO_POINTER(index));
         gtk_box_append(GTK_BOX(card), single_calc);
     } else {
@@ -290,8 +293,8 @@ static void activate(GtkApplication *app, gpointer data)
         "Enter the actual number of classes attended and held for each subject. "
         "The percentage updates instantly.", "muted"));
     GtkWidget *input_grid = gtk_grid_new();
-    gtk_grid_set_row_spacing(GTK_GRID(input_grid), 12);
-    gtk_grid_set_column_spacing(GTK_GRID(input_grid), 12);
+    gtk_grid_set_row_spacing(GTK_GRID(input_grid), 18);
+    gtk_grid_set_column_spacing(GTK_GRID(input_grid), 18);
     for (int i = 0; i < SUBJECT_COUNT; ++i)
         gtk_grid_attach(GTK_GRID(input_grid), make_subject_card(i, FALSE),
                         i % 2, i / 2, 1, 1);
@@ -317,8 +320,8 @@ static void activate(GtkApplication *app, gpointer data)
     gtk_widget_add_css_class(outputs, "panel");
     gtk_box_append(GTK_BOX(outputs), label("03  /  YOUR SUBJECT BREAKDOWN", "section-title"));
     GtkWidget *output_grid = gtk_grid_new();
-    gtk_grid_set_row_spacing(GTK_GRID(output_grid), 12);
-    gtk_grid_set_column_spacing(GTK_GRID(output_grid), 12);
+    gtk_grid_set_row_spacing(GTK_GRID(output_grid), 18);
+    gtk_grid_set_column_spacing(GTK_GRID(output_grid), 18);
     for (int i = 0; i < SUBJECT_COUNT; ++i)
         gtk_grid_attach(GTK_GRID(output_grid), make_subject_card(i, TRUE),
                         i % 2, i / 2, 1, 1);
