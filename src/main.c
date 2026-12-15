@@ -166,7 +166,7 @@ static void styles(void)
         ".field-label { color:#AAB8D1; font-size:11px; font-weight:700; }"
         "spinbutton, entry, dropdown { background:#101A2E; color:#F7F5FF; border:1px solid #465A7B; border-radius:9px; padding:8px; }"
         "spinbutton { min-height:42px; padding:3px; }"
-        "spinbutton button { min-width:30px; min-height:30px; margin:2px 3px; padding:3px 7px; border-radius:7px; background:#263957; color:#EAE5FF; border:1px solid #52678D; box-shadow:none; }"
+        "spinbutton button { min-width:30px; min-height:30px; margin:2px 5px; padding:3px 7px; border-radius:7px; background:#263957; color:#EAE5FF; border:1px solid #52678D; box-shadow:none; }"
         "spinbutton button:hover { background:#465D85; border-color:#A99AFF; color:#FFFFFF; }"
         "spinbutton button:active { background:#6957D1; }"
         "spinbutton:focus, entry:focus, dropdown:focus { border-color:#B09FFF; box-shadow:0 0 0 3px alpha(#927CFF,0.24); }"\n        "entry selection { background-color:#927CFF; color:#FFFFFF; }"
