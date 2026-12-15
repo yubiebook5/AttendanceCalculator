@@ -38,67 +38,70 @@ static void clear_results(void)
         gtk_label_set_text(GTK_LABEL(result_labels[i]), "Enter a percentage and calculate.");
 }
 
-static void calculate(GtkButton *button, gpointer data)
+static int calculate_one_subject(int i)
 {
-    (void)button; (void)data;
     AcademicDate date;
     if (!parse_date(gtk_editable_get_text(GTK_EDITABLE(date_entry)), &date)) {
         gtk_label_set_text(GTK_LABEL(error_label), "Use a valid date in YYYY-MM-DD format.");
-        clear_results();
-        return;
+        return 0;
+    }
+
+    const char *s = gtk_editable_get_text(GTK_EDITABLE(percentage_entries[i]));
+    char *end = NULL;
+    double percentage = g_ascii_strtod(s, &end);
+    if (s == end || *end || percentage < 0 || percentage > 100) {
+        char message[160];
+        g_snprintf(message, sizeof message, "Enter a valid 0–100 percentage for %s.", subjects[i]);
+        gtk_label_set_text(GTK_LABEL(error_label), message);
+        return 0;
     }
 
     int target = gtk_drop_down_get_selected(GTK_DROP_DOWN(target_dropdown)) == 0 ? 75 : 85;
-    double percentages[SUBJECT_COUNT];
-    for (int i = 0; i < SUBJECT_COUNT; ++i) {
-        const char *s = gtk_editable_get_text(GTK_EDITABLE(percentage_entries[i]));
-        char *end = NULL;
-        percentages[i] = g_ascii_strtod(s, &end);
-        if (s == end || *end || percentages[i] < 0 || percentages[i] > 100) {
-            char message[160];
-            g_snprintf(message, sizeof message,
-                       "Enter a valid 0–100 percentage for %s.", subjects[i]);
-            gtk_label_set_text(GTK_LABEL(error_label), message);
-            clear_results();
-            return;
-        }
+    AttendanceProjection r;
+    if (!calculate_subject_projection(subjects[i], date, percentage, target, &r)) {
+        char message[180];
+        g_snprintf(message, sizeof message,
+            "Could not calculate %s. Check that the date is between 2026-08-31 and 2027-01-06.",
+            subjects[i]);
+        gtk_label_set_text(GTK_LABEL(error_label), message);
+        return 0;
     }
 
-    for (int i = 0; i < SUBJECT_COUNT; ++i) {
-        AttendanceProjection r;
-        if (!calculate_subject_projection(subjects[i], date, percentages[i],
-                                          target, &r)) {
-            char message[180];
-            g_snprintf(message, sizeof message,
-                "Could not calculate %s. Check that the date is between 2026-08-31 and 2027-01-06.",
-                subjects[i]);
-            gtk_label_set_text(GTK_LABEL(error_label), message);
-            clear_results();
-            return;
-        }
-
-        char result[640];
-        if (r.target_reachable) {
-            g_snprintf(result, sizeof result,
-                "Current: %.2f%%  |  Held: %d entries  |  Remaining: %d\n"
-                "Can miss: %d more  |  Must attend: %d\n"
-                "Projected final attendance at that limit: %.2f%%",
-                r.estimated_current_percentage, r.classes_held_so_far,
-                r.classes_remaining, r.max_future_absences,
-                r.future_classes_to_attend, r.projected_percentage_at_limit);
-        } else {
-            g_snprintf(result, sizeof result,
-                "Current: %.2f%%  |  Held: %d entries  |  Remaining: %d\n"
-                "Attend every remaining entry. The %d%% target is not reachable.",
-                r.estimated_current_percentage, r.classes_held_so_far,
-                r.classes_remaining, target);
-        }
-        gtk_label_set_text(GTK_LABEL(result_labels[i]), result);
+    char result[640];
+    if (r.target_reachable) {
+        g_snprintf(result, sizeof result,
+            "Current: %.2f%%  |  Held: %d entries  |  Remaining: %d\n"
+            "Can miss: %d more  |  Must attend: %d\n"
+            "Projected final attendance at that limit: %.2f%%",
+            r.estimated_current_percentage, r.classes_held_so_far,
+            r.classes_remaining, r.max_future_absences,
+            r.future_classes_to_attend, r.projected_percentage_at_limit);
+    } else {
+        g_snprintf(result, sizeof result,
+            "Current: %.2f%%  |  Held: %d entries  |  Remaining: %d\n"
+            "Attend every remaining entry. The %d%% target is not reachable.",
+            r.estimated_current_percentage, r.classes_held_so_far,
+            r.classes_remaining, target);
     }
+    gtk_label_set_text(GTK_LABEL(result_labels[i]), result);
     gtk_label_set_text(GTK_LABEL(error_label),
-        "Past present/absent counts are estimates inferred from each entered percentage.");
+        "Past present/absent counts are estimates inferred from the entered percentage.");
+    return 1;
 }
 
+static void calculate_one(GtkButton *button, gpointer data)
+{
+    (void)button;
+    calculate_one_subject(GPOINTER_TO_INT(data));
+}
+
+static void calculate(GtkButton *button, gpointer data)
+{
+    (void)button; (void)data;
+    for (int i = 0; i < SUBJECT_COUNT; ++i) {
+        if (!calculate_one_subject(i)) return;
+    }
+}
 static void reset(GtkButton *button, gpointer data)
 {
     (void)button; (void)data;
@@ -113,15 +116,20 @@ static void styles(void)
 {
     const char *css =
         "window { background:#0D1220; color:#F4F1FF; }"
-        ".page { padding:24px; }"
-        ".title { color:#F4F1FF; font-size:28px; font-weight:700; }"
+        ".page { padding:28px; }"
+        ".title { color:#F4F1FF; font-size:30px; font-weight:800; }"
         ".muted { color:#AAB6CC; }"
-        ".panel { background:#141C30; border:1px solid #2A3652; border-radius:14px; padding:16px; }"
-        ".subject-card { background:#1B2540; border:1px solid #2A3652; border-radius:11px; padding:13px; }"
-        ".subject-title { color:#C5A6FF; font-size:16px; font-weight:700; }"
-        "entry, dropdown { background:#1B2540; color:#F4F1FF; border:1px solid #394766; border-radius:8px; padding:8px; }"
-        "button { background:#927CFF; color:white; border-radius:8px; padding:9px 16px; font-weight:600; }"
-        "button.secondary { background:#26334F; color:#F4F1FF; }"
+        ".panel { background:linear-gradient(145deg,#17223A,#121B2E); border:1px solid #30405F; border-radius:18px; padding:18px; }"
+        ".subject-card { background:linear-gradient(145deg,#202D4B,#19243D); border:1px solid #344563; border-radius:14px; padding:15px; }"
+        ".subject-card:hover { border-color:#7465C8; }"
+        ".subject-title { color:#D2C5FF; font-size:16px; font-weight:700; }"
+        "entry, dropdown { background:#111B30; color:#F4F1FF; border:1px solid #435574; border-radius:9px; padding:9px; }"
+        "entry:focus, dropdown:focus { border-color:#A895FF; box-shadow:0 0 0 2px alpha(#927CFF,0.22); }"
+        "button { background:linear-gradient(135deg,#A18DFF,#7965E8); color:#FFFFFF; border:1px solid #B5A8FF; border-radius:10px; padding:10px 17px; font-weight:700; }"
+        "button:hover { background:linear-gradient(135deg,#B3A5FF,#8A78F2); }"
+        "button:active { background:#6855D0; }"
+        "button.secondary, button.subject-calculate { background:#2A3958; color:#E8E4FF; border:1px solid #465A7D; }"
+        "button.secondary:hover, button.subject-calculate:hover { background:#394B70; border-color:#8879D9; }"
         ".error { color:#FFB1A8; }"
         "headerbar { background:#141C30; color:#F4F1FF; min-height:46px; padding:0 8px; border:0; border-bottom:1px solid #2A3652; box-shadow:none; }"
         "headerbar .title { color:#F4F1FF; font-size:14px; font-weight:700; }"
@@ -148,6 +156,10 @@ static GtkWidget *make_subject_card(int index, gboolean output)
         gtk_entry_set_input_purpose(GTK_ENTRY(entry), GTK_INPUT_PURPOSE_NUMBER);
         percentage_entries[index] = entry;
         gtk_box_append(GTK_BOX(card), entry);
+        GtkWidget *single_calc = gtk_button_new_with_label("Calculate this subject");
+        gtk_widget_add_css_class(single_calc, "subject-calculate");
+        g_signal_connect(single_calc, "clicked", G_CALLBACK(calculate_one), GINT_TO_POINTER(index));
+        gtk_box_append(GTK_BOX(card), single_calc);
     } else {
         result_labels[index] = label("Enter a percentage and calculate.", "muted");
         gtk_label_set_wrap(GTK_LABEL(result_labels[index]), TRUE);
