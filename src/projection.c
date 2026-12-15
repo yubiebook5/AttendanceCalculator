@@ -1,6 +1,7 @@
 #include "projection.h"
 #include "timetable.h"
 #include <math.h>
+#include <string.h>
 
 static AcademicDate next_date(AcademicDate d)
 {
@@ -15,32 +16,37 @@ static AcademicDate next_date(AcademicDate d)
     return d;
 }
 
-/* Counts underlying timetable periods; a double period counts as two. */
-static int count_periods(AcademicDate first, AcademicDate last)
+/* Every timetable block is one attendance entry, even when it spans
+   multiple periods. Subject aliases are normalized in timetable.c. */
+static int count_subject_entries(const char *subject,
+                                 AcademicDate first, AcademicDate last)
 {
     if (compare_dates(first, last) > 0) return 0;
     int total = 0;
     for (AcademicDate d = first; compare_dates(d, last) <= 0; d = next_date(d)) {
         ClassSession sessions[MAX_SESSIONS_PER_DAY];
         int n = get_sessions_for_weekday(get_weekday(d), sessions, MAX_SESSIONS_PER_DAY);
-        for (int i = 0; i < n; ++i) total += sessions[i].period_count;
+        for (int i = 0; i < n; ++i) {
+            if (strcmp(sessions[i].subject, subject) == 0) total++;
+        }
     }
     return total;
 }
 
-int calculate_projection(AcademicDate as_of, double percentage, int target,
-                         AttendanceProjection *out)
+int calculate_subject_projection(const char *subject, AcademicDate as_of,
+                                 double percentage, int target,
+                                 AttendanceProjection *out)
 {
-    if (!out || !is_valid_date(as_of) || percentage < 0 || percentage > 100 ||
+    if (!subject || !out || !is_valid_date(as_of) ||
+        percentage < 0 || percentage > 100 ||
         (target != 75 && target != 85)) return 0;
 
     AcademicCalendar cal = get_default_calendar();
     if (compare_dates(as_of, cal.semester_start) < 0 ||
         compare_dates(as_of, cal.attendance_freeze) > 0) return 0;
 
-    int held = count_periods(cal.semester_start, as_of);
-    AcademicDate tomorrow = next_date(as_of);
-    int remaining = count_periods(tomorrow, cal.attendance_freeze);
+    int held = count_subject_entries(subject, cal.semester_start, as_of);
+    int remaining = count_subject_entries(subject, next_date(as_of), cal.attendance_freeze);
     if (held <= 0) return 0;
 
     int present = (int)lround((percentage / 100.0) * held);
