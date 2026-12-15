@@ -165,6 +165,10 @@ static void styles(void)
         ".subject-title { color:#E1D9FF; font-size:17px; font-weight:800; }"
         ".field-label { color:#AAB8D1; font-size:11px; font-weight:700; }"
         "spinbutton, entry, dropdown { background:#101A2E; color:#F7F5FF; border:1px solid #465A7B; border-radius:9px; padding:8px; }"
+        "spinbutton { min-height:42px; padding:3px; }"
+        "spinbutton button { min-width:30px; min-height:30px; margin:2px 3px; padding:3px 7px; border-radius:7px; background:#263957; color:#EAE5FF; border:1px solid #52678D; box-shadow:none; }"
+        "spinbutton button:hover { background:#465D85; border-color:#A99AFF; color:#FFFFFF; }"
+        "spinbutton button:active { background:#6957D1; }"
         "spinbutton:focus, entry:focus, dropdown:focus { border-color:#B09FFF; box-shadow:0 0 0 3px alpha(#927CFF,0.24); }"\n        "entry selection { background-color:#927CFF; color:#FFFFFF; }"
         "button { background:linear-gradient(135deg,#A18DFF,#745DE0); color:#FFFFFF; border:1px solid #B9ABFF; border-radius:11px; padding:10px 17px; font-weight:800; }"
         "button:hover { background:linear-gradient(135deg,#B7A8FF,#8B77F2); }"
@@ -179,9 +183,10 @@ static void styles(void)
         ".error { color:#FFB1A8; }"
         "headerbar { background:#111B30; color:#F4F1FF; min-height:48px; padding:0 8px; border:0; border-bottom:1px solid #30415F; box-shadow:none; }"
         "headerbar .title { color:#F4F1FF; font-size:14px; font-weight:800; }"
-        "headerbar windowcontrols button { min-width:34px; min-height:30px; margin:0 2px; padding:0; border:0; border-radius:7px; background:transparent; color:#DCE4F5; box-shadow:none; }"
-        "headerbar windowcontrols button:hover { background:#293754; color:#FFFFFF; }"
-        "headerbar windowcontrols button.close:hover { background:#C94252; color:#FFFFFF; }";
+        "headerbar windowcontrols button { min-width:36px; min-height:30px; margin:0 3px; padding:0; border:1px solid transparent; border-radius:8px; background-color:transparent; background-image:none; color:#DCE4F5; box-shadow:none; outline:none; transition:background-color 180ms ease,border-color 180ms ease; }"
+        "headerbar windowcontrols button:hover { background-color:#354A70; background-image:linear-gradient(135deg,#465C85,#293D60); border-color:#7188B5; color:#FFFFFF; box-shadow:0 2px 8px alpha(#000000,0.28); }"
+        "headerbar windowcontrols button:active { background-color:#6654CF; background-image:none; border-color:#A99AFF; }"
+        "headerbar windowcontrols button.close:hover { background-color:#C94252; background-image:linear-gradient(135deg,#E45C6B,#B83248); border-color:#F18B96; color:#FFFFFF; }";
     GtkCssProvider *provider = gtk_css_provider_new();
     gtk_css_provider_load_from_data(provider, css, -1);
     gtk_style_context_add_provider_for_display(gdk_display_get_default(),
