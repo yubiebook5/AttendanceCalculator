@@ -122,7 +122,14 @@ static void styles(void)
         "entry, dropdown { background:#1B2540; color:#F4F1FF; border:1px solid #394766; border-radius:8px; padding:8px; }"
         "button { background:#927CFF; color:white; border-radius:8px; padding:9px 16px; font-weight:600; }"
         "button.secondary { background:#26334F; color:#F4F1FF; }"
-        ".error { color:#FFB1A8; }";
+        ".error { color:#FFB1A8; }"
+        "headerbar { background:#141C30; color:#F4F1FF; min-height:46px; padding:0 8px; border:0; border-bottom:1px solid #2A3652; box-shadow:none; }"
+        "headerbar .title { color:#F4F1FF; font-size:14px; font-weight:700; }"
+        "headerbar windowcontrols button { min-width:34px; min-height:30px; margin:0 2px; padding:0; border:0; border-radius:7px; background:transparent; color:#DCE4F5; box-shadow:none; }"
+        "headerbar windowcontrols button:hover { background:#293754; color:#FFFFFF; }"
+        "headerbar windowcontrols button:active { background:#354565; }"
+        "headerbar windowcontrols button.close:hover { background:#C94252; color:#FFFFFF; }"
+        "headerbar windowcontrols button.close:active { background:#A92F40; color:#FFFFFF; }";
     GtkCssProvider *provider = gtk_css_provider_new();
     gtk_css_provider_load_from_data(provider, css, -1);
     gtk_style_context_add_provider_for_display(gdk_display_get_default(),
@@ -156,6 +163,13 @@ static void activate(GtkApplication *app, gpointer data)
     GtkWidget *window = gtk_application_window_new(app);
     gtk_window_set_title(GTK_WINDOW(window), "Attendance Calculator");
     gtk_window_set_default_size(GTK_WINDOW(window), 900, 850);
+
+    GtkWidget *header = gtk_header_bar_new();
+    gtk_header_bar_set_show_title_buttons(GTK_HEADER_BAR(header), TRUE);
+    GtkWidget *window_title = gtk_label_new("Attendance Calculator");
+    gtk_widget_add_css_class(window_title, "title");
+    gtk_header_bar_set_title_widget(GTK_HEADER_BAR(header), window_title);
+    gtk_window_set_titlebar(GTK_WINDOW(window), header);
 
     GtkWidget *scroll = gtk_scrolled_window_new();
     gtk_scrolled_window_set_policy(GTK_SCROLLED_WINDOW(scroll),
