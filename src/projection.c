@@ -34,22 +34,18 @@ static int count_subject_entries(const char *subject,
 }
 
 int calculate_subject_projection(const char *subject, AcademicDate as_of,
-                                 double percentage, int target,
+                                 int present, int held, int target,
                                  AttendanceProjection *out)
 {
     if (!subject || !out || !is_valid_date(as_of) ||
-        percentage < 0 || percentage > 100 ||
+        held <= 0 || present < 0 || present > held ||
         (target != 75 && target != 85)) return 0;
 
     AcademicCalendar cal = get_default_calendar();
     if (compare_dates(as_of, cal.semester_start) < 0 ||
         compare_dates(as_of, cal.attendance_freeze) > 0) return 0;
 
-    int held = count_subject_entries(subject, cal.semester_start, as_of);
     int remaining = count_subject_entries(subject, next_date(as_of), cal.attendance_freeze);
-    if (held <= 0) return 0;
-
-    int present = (int)lround((percentage / 100.0) * held);
     int absent = held - present;
     int total = held + remaining;
     int required = (int)ceil((target / 100.0) * total - present - 1e-9);
