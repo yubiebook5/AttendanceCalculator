@@ -35,7 +35,7 @@ In Supabase Authentication settings:
 - Keep email confirmation enabled.
 - Update the Confirm signup email template to use the token-hash callback route: `{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=email`.
 
-For password reset, configure the redirect URL to `/auth/reset` before enabling that flow in the UI.
+For password reset, allow the callback URL `/auth/callback` and use `/auth/callback?next=/auth/reset` as the password recovery redirect.
 
 ## 5. Run locally
 
@@ -46,7 +46,7 @@ npm install
 npm run dev
 ```
 
-Visit http://localhost:3000.
+Visit http://localhost:3000. Run the pure calculation tests with `npm test`.
 
 ## 6. Deploy on Vercel
 
