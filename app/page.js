@@ -54,7 +54,7 @@ export default function Home() {
         </nav>
         <div className="sidebar-bottom">
           <div className="semester-card"><span className="semester-dot"/> <span>SEMESTER 1</span><strong>AIML · 2025 scheme</strong></div>
-          <a className="profile" href="/login"><div className="avatar">Y</div><div><strong>Your account</strong><small>Sign in to sync your data</small></div><span className="profile-more">···</span></a>
+          <a className="profile" href="/account"><div className="avatar">Y</div><div><strong>Your account</strong><small>Profile and sign out</small></div><span className="profile-more">···</span></a>
         </div>
       </aside>
 
