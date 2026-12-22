@@ -20,8 +20,8 @@ function Icon({ name }) {
   return <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">{paths[name]}</svg>;
 }
 
-function SidebarLink({ icon, children, active = false }) {
-  return <a className={`nav-link ${active ? "active" : ""}`} href="#"><Icon name={icon}/><span>{children}</span></a>;
+function SidebarLink({ icon, children, active = false, href = "/" }) {
+  return <a className={`nav-link ${active ? "active" : ""}`} href={href}><Icon name={icon}/><span>{children}</span></a>;
 }
 
 function SubjectRow({ subject }) {
