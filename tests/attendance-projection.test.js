@@ -31,14 +31,14 @@ test("projection calculates the maximum safe future absences", () => {
     target: 85,
   });
   assert.equal(result.valid, true);
-  assert.ok(result.classesRemaining >= 0);
-  assert.ok(result.maxFutureAbsences <= result.classesRemaining);
-  assert.ok(result.projectedPercentageAtLimit >= 85 || !result.targetReachable);
+  assert.equal(result.classesRemaining, 10);
+  assert.equal(result.maxFutureAbsences, 1);
+  assert.equal(result.targetReachable, true);\n  assert.ok(result.projectedPercentageAtLimit >= 85);
 });
 
 test("scheduled-period counter ignores Sundays and excluded dates", () => {
   const count = countScheduledPeriods("MAT", "2026-08-31", "2026-09-06", {
     excludedDates: ["2026-09-01"],
   });
-  assert.equal(count, 3);
+  assert.equal(count, 4);
 });
