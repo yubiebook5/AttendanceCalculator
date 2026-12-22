@@ -33,7 +33,8 @@ test("projection calculates the maximum safe future absences", () => {
   assert.equal(result.valid, true);
   assert.equal(result.classesRemaining, 10);
   assert.equal(result.maxFutureAbsences, 1);
-  assert.equal(result.targetReachable, true);\n  assert.ok(result.projectedPercentageAtLimit >= 85);
+  assert.equal(result.targetReachable, true);
+  assert.ok(result.projectedPercentageAtLimit >= 85);
 });
 
 test("scheduled-period counter ignores Sundays and excluded dates", () => {
