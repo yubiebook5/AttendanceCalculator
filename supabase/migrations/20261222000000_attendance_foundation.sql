@@ -43,6 +43,7 @@ create table if not exists public.subjects (
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
   unique (id, user_id),
+  unique (id, user_id, semester_id),
   foreign key (semester_id, user_id) references public.semesters(id, user_id) on delete cascade
 );
 
