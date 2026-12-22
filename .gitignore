@@ -2,3 +2,17 @@
 *.exe
 /build/
 /data/attendance.csv
+
+# Next.js
+/node_modules
+/.next/
+/out/
+/build/
+/next-env.d.ts
+
+# Local environment variables
+.env*
+!.env.example
+
+# Vercel
+.vercel
