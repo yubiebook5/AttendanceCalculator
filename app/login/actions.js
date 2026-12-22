@@ -66,7 +66,7 @@ export async function resetPassword(formData) {
   }
 
   const redirectTo = process.env.NEXT_PUBLIC_SITE_URL
-    ? process.env.NEXT_PUBLIC_SITE_URL + "/auth/reset"
+    ? process.env.NEXT_PUBLIC_SITE_URL + "/auth/callback?next=/auth/reset"
     : undefined;
   const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo });
   if (error) redirect("/login?error=" + encodeURIComponent(error.message));
