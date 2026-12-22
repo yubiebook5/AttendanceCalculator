@@ -47,14 +47,14 @@ export default function Home() {
         <div className="workspace-label">WORKSPACE</div>
         <nav className="main-nav">
           <SidebarLink icon="grid" active>Overview</SidebarLink>
-          <SidebarLink icon="book">My subjects</SidebarLink>
-          <SidebarLink icon="calendar">Timetable</SidebarLink>
-          <SidebarLink icon="chart">Attendance insights</SidebarLink>
-          <SidebarLink icon="clock">History</SidebarLink>
+          <SidebarLink icon="book" href="/subjects">My subjects</SidebarLink>
+          <SidebarLink icon="calendar" href="/timetable">Timetable</SidebarLink>
+          <SidebarLink icon="chart" href="/subjects">Attendance insights</SidebarLink>
+          <SidebarLink icon="clock" href="/history">History</SidebarLink>
         </nav>
         <div className="sidebar-bottom">
           <div className="semester-card"><span className="semester-dot"/> <span>SEMESTER 1</span><strong>AIML · 2025 scheme</strong></div>
-          <a className="profile" href="#"><div className="avatar">Y</div><div><strong>Your account</strong><small>Sign in to sync your data</small></div><span className="profile-more">···</span></a>
+          <a className="profile" href="/login"><div className="avatar">Y</div><div><strong>Your account</strong><small>Sign in to sync your data</small></div><span className="profile-more">···</span></a>
         </div>
       </aside>
 
@@ -67,7 +67,7 @@ export default function Home() {
         <div className="content">
           <section className="welcome-row">
             <div><div className="eyebrow"><span className="live-dot"/> YOUR ACADEMIC COMMAND CENTRE</div><h1>Stay on top of<br/><span>every class.</span></h1><p>One clear picture of your attendance, your timetable and what comes next.</p></div>
-            <button className="primary-button"><Icon name="plus"/> Add attendance</button>
+            <a className="primary-button" href="/subjects"><Icon name="plus"/> Add attendance</a>
           </section>
 
           <div className="preview-note">DESIGN PREVIEW <span>Sample figures only — your personal data will appear after you sign in.</span></div>
@@ -80,9 +80,9 @@ export default function Home() {
 
           <section className="dashboard-grid">
             <article className="panel-card subjects-card">
-              <div className="panel-heading"><div><h2>Subject overview</h2><p>Keep an eye on every subject, individually.</p></div><button className="text-button">All subjects <Icon name="arrow"/></button></div>
+              <div className="panel-heading"><div><h2>Subject overview</h2><p>Keep an eye on every subject, individually.</p></div><a className="text-button" href="/subjects">All subjects <Icon name="arrow"/></a></div>
               <div className="subject-list">{subjects.map((subject) => <SubjectRow key={subject.code} subject={subject}/>)}</div>
-              <button className="add-subject"><Icon name="plus"/> Add a subject</button>
+              <a className="add-subject" href="/subjects"><Icon name="plus"/> Add a subject</a>
             </article>
             <article className="panel-card schedule-card">
               <div className="panel-heading"><div><h2>Coming up</h2><p>Your next scheduled classes.</p></div><span className="date-chip">TODAY</span></div>
