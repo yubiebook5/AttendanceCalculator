@@ -5,7 +5,7 @@ export async function GET(request) {
   const url = new URL(request.url);
   const code = url.searchParams.get("code");
   const requestedNext = url.searchParams.get("next") ?? "/";
-  const next = requestedNext.startsWith("/") && !requestedNext.startsWith("//") ? requestedNext : "/";
+  const next = requestedNext === "/auth/reset" ? requestedNext : "/";
 
   if (!code) return NextResponse.redirect(new URL("/login?error=Authentication%20callback%20was%20missing%20its%20code", url.origin));
 
