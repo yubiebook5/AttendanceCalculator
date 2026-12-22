@@ -61,7 +61,7 @@ export default function Home() {
       <section className="main-panel">
         <header className="topbar">
           <div className="breadcrumb">Workspace <span>/</span> Overview</div>
-          <div className="top-actions"><button className="icon-button" aria-label="Search"><Icon name="search"/></button><button className="icon-button" aria-label="Notifications"><Icon name="bell"/></button><button className="theme-button">◐ <span>Appearance</span></button></div>
+          <div className="top-actions"><a className="login-top-link" href="/login">Sign in</a><button className="icon-button" aria-label="Search"><Icon name="search"/></button><button className="icon-button" aria-label="Notifications"><Icon name="bell"/></button><button className="theme-button">◐ <span>Appearance</span></button></div>
         </header>
 
         <div className="content">
