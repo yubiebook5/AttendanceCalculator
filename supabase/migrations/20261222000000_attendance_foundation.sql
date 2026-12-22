@@ -60,7 +60,7 @@ create table if not exists public.timetable_slots (
   periods_count numeric(4,2) not null default 1 check (periods_count > 0),
   created_at timestamptz not null default now(),
   foreign key (semester_id, user_id) references public.semesters(id, user_id) on delete cascade,
-  foreign key (subject_id, user_id) references public.subjects(id, user_id) on delete cascade
+  foreign key (subject_id, user_id, semester_id) references public.subjects(id, user_id, semester_id) on delete cascade
 );
 
 create table if not exists public.attendance_records (
