@@ -78,7 +78,7 @@ create table if not exists public.attendance_records (
   updated_at timestamptz not null default now(),
   unique (user_id, subject_id, class_date, period_index),
   foreign key (semester_id, user_id) references public.semesters(id, user_id) on delete cascade,
-  foreign key (subject_id, user_id) references public.subjects(id, user_id) on delete cascade
+  foreign key (subject_id, user_id, semester_id) references public.subjects(id, user_id, semester_id) on delete cascade
 );
 
 create index if not exists semesters_user_active_idx on public.semesters(user_id, is_active);
