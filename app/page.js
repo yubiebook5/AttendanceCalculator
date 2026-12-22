@@ -49,7 +49,7 @@ export default function Home() {
           <SidebarLink icon="grid" active>Overview</SidebarLink>
           <SidebarLink icon="book" href="/subjects">My subjects</SidebarLink>
           <SidebarLink icon="calendar" href="/timetable">Timetable</SidebarLink>
-          <SidebarLink icon="chart" href="/subjects">Attendance insights</SidebarLink>
+          <SidebarLink icon="chart" href="/calculator">Calculator</SidebarLink>
           <SidebarLink icon="clock" href="/history">History</SidebarLink>
         </nav>
         <div className="sidebar-bottom">
