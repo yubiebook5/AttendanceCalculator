@@ -5,8 +5,6 @@ import Link from "next/link";
 import { calculateSubjectProjection } from "../../lib/attendance/projection.js";
 import { defaultCalendar, defaultSubjects } from "../../lib/attendance/timetable.js";
 
-export const metadata = { title: "Attendance calculator · Attendence" };
-
 export default function CalculatorPage() {
   const [subjectCode, setSubjectCode] = useState("MAT");
   const [asOf, setAsOf] = useState("2026-12-22");
