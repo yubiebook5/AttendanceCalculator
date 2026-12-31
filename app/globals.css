@@ -25,3 +25,38 @@
 
 .login-top-link{height:34px;display:inline-flex;align-items:center;padding:0 12px;border:1px solid rgba(112,223,194,.25);border-radius:9px;background:rgba(112,223,194,.07);color:var(--mint);font-size:10px;font-weight:700;transition:.2s}.login-top-link:hover{background:rgba(112,223,194,.13)}
 @media(max-width:720px){.login-top-link{height:32px;padding:0 9px;font-size:9px}}
+
+/* Live Supabase subject and attendance management */
+.subject-add-form{max-width:900px;margin-top:30px;padding:20px;border:1px solid var(--border);border-radius:14px;background:rgba(19,29,49,.8)}
+.subject-form-title{font-size:9px;font-weight:700;letter-spacing:1.4px;color:var(--mint);margin-bottom:14px}
+.subject-form-fields{display:grid;grid-template-columns:1.4fr .7fr .55fr auto;gap:10px;align-items:end}
+.subject-form-fields label,.subject-record-date label{display:grid;gap:7px;font-size:10px;color:#bdc9d9;font-weight:600}
+.subject-form-fields input,.subject-record-date input,.target-control select{height:39px;min-width:0;padding:0 10px;border:1px solid #2c3b53;border-radius:8px;background:#0d1729;color:var(--text);font:11px 'DM Sans',sans-serif}
+.subject-action{height:39px;padding:0 15px;border-radius:8px;font-size:10px;font-weight:700}
+.subject-action.primary{border:1px solid var(--mint);background:var(--mint);color:#09201c}
+.subject-action:disabled,.record-actions button:disabled{opacity:.5;cursor:not-allowed}
+.subject-record-date{display:flex;align-items:center;gap:12px;margin:22px 0 13px}
+.subject-record-date input{height:34px}
+.live-subject-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:900px}
+.live-subject-card{padding:18px;border:1px solid var(--border);border-radius:13px;background:linear-gradient(145deg,rgba(21,32,52,.96),rgba(17,27,45,.96))}
+.live-subject-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.live-subject-heading strong,.live-subject-heading small{display:block}
+.live-subject-heading strong{font:700 13px Manrope,sans-serif}
+.live-subject-heading small{font-size:9px;color:var(--muted);margin-top:5px}
+.subject-delete{border:0;background:transparent;color:#bd8790;font-size:9px}
+.live-subject-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:18px}
+.live-subject-stats strong,.live-subject-stats small{display:block}
+.live-subject-stats strong{font:700 19px Manrope,sans-serif}
+.live-subject-stats small{font-size:8px;color:var(--muted);margin-top:4px}
+.live-subject-bar{height:5px;border-radius:8px;background:#28374d;overflow:hidden;margin:15px 0}
+.live-subject-bar span{display:block;height:100%;background:var(--mint);border-radius:8px}
+.target-control{display:flex;align-items:center;justify-content:space-between;font-size:9px;color:var(--muted)}
+.target-control select{height:30px;min-width:75px}
+.record-actions{display:flex;gap:8px;margin-top:15px}
+.record-actions button{height:34px;flex:1;border:1px solid rgba(112,223,194,.2);border-radius:8px;background:rgba(112,223,194,.07);color:var(--mint);font-size:10px;font-weight:600}
+.record-actions button+button{border-color:rgba(238,133,133,.2);background:rgba(238,133,133,.06);color:#e9a3a3}
+.subjects-alert,.subjects-feedback{max-width:900px;margin-top:16px;padding:11px 13px;border-radius:8px;font-size:10px;line-height:1.6}
+.subjects-alert.error{color:#ffb6b6;background:rgba(222,91,91,.1);border:1px solid rgba(222,91,91,.2)}
+.subjects-alert.success{color:#8ce5c9;background:rgba(112,223,194,.08);border:1px solid rgba(112,223,194,.18)}
+.subjects-security-note{max-width:900px;margin-top:18px;color:var(--muted);font-size:9px;line-height:1.7}
+@media(max-width:760px){.subject-form-fields{grid-template-columns:1fr 1fr}.subject-form-fields label:first-child{grid-column:span 2}.subject-form-fields .subject-action{grid-column:span 2}.live-subject-list{grid-template-columns:1fr}}
